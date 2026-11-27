@@ -1,0 +1,6 @@
+data/*.csv
+data/*.zip
+data/*.txt
+data/berka/
+__pycache__/
+.pytest_cache/
