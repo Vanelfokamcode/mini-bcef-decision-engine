@@ -1,0 +1,96 @@
+contract: decision_contact_client
+version: 0.1
+statut: hypotheses a valider avec le metier
+date_de_decision_fictive: 2026-12-01
+
+champs:
+  - nom: client_id
+    origine: simulated
+    type: texte
+    mode: batch J-1
+    si_vide: ligne rejetee
+    note: identifiant pseudonymise genere (CLI_000001...), le jeu public n'en a pas
+
+  - nom: age
+    origine: real
+    type: entier
+    mode: batch J-1
+    si_vide: ligne rejetee
+    note: moins de 18 ans exclu (aucun mineur dans le jeu, cas a injecter)
+
+  - nom: default_credit
+    origine: real
+    type: booleen
+    mode: batch J-1
+    si_vide: traite comme vrai (prudence)
+    note: proxy du contentieux, code de rejet EXCLUDED_RISK
+
+  - nom: contact_channel
+    origine: real
+    type: texte (cellular, telephone, unknown)
+    mode: batch J-1
+    si_vide: aucun canal utilisable, pas d'envoi
+    note: unknown vaut 28,8 pourcent des lignes
+
+  - nom: campaign
+    origine: real
+    type: entier
+    mode: batch J-1
+    si_vide: traite comme plafond atteint (prudence)
+    note: contacts pendant la campagne, hypothese H2 plafond de 2 contacts
+
+  - nom: previous
+    origine: real
+    type: entier
+    mode: batch J-1
+    si_vide: traite comme 0
+    note: contacts avant la campagne
+
+  - nom: pdays
+    origine: real
+    type: entier
+    mode: batch J-1
+    si_vide: traite comme jamais contacte
+    note: valeur -1 signifie jamais contacte
+
+  - nom: poutcome
+    origine: real
+    type: texte
+    mode: batch J-1
+    si_vide: traite comme unknown
+    note: unknown signifie le plus souvent jamais contacte avant
+
+  - nom: optin_email
+    origine: simulated
+    type: booleen
+    mode: temps reel (peut etre retire a tout moment)
+    si_vide: traite comme faux (RGPD)
+    note: consentement par canal, hypothese H1
+
+  - nom: optin_push
+    origine: simulated
+    type: booleen
+    mode: temps reel
+    si_vide: traite comme faux (RGPD)
+    note: idem
+
+  - nom: optin_sms
+    origine: simulated
+    type: booleen
+    mode: temps reel
+    si_vide: traite comme faux (RGPD)
+    note: idem
+
+  - nom: kyc_status
+    origine: simulated
+    type: texte (VALID, EXPIRED, UNKNOWN)
+    mode: batch J-1
+    si_vide: traite comme EXPIRED (prudence)
+    note: code de rejet EXCLUDED_KYC
+
+  - nom: last_contact_date
+    origine: derived
+    type: date
+    mode: batch J-1
+    si_vide: jamais contacte
+    note: calculee a partir de pdays et de la date de decision fictive
