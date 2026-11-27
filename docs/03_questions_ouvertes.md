@@ -29,3 +29,5 @@
 | 25 | Comment mesure-t-on le succès : taux de conversion, ou absence d'incident conformité ? | Indicateurs de réussite | |
 | 27 | La limite du plafond est-elle a 2 ou a 3 contacts ? (un client a campaign = 2 a deja recu 2 contacts) | Erreur de comptage d'une unite | |
 | 28 | Quand un client cumule plusieurs motifs, lequel affiche-t-on dans le reporting, et lesquels garde-t-on en trace ? | Audit et lisibilite | |
+| 29 | L'ordre de choix du canal (push, email, SMS) est-il imposé par le metier ou laisse au moteur ? | Aujourd'hui seulement 1 412 envois SMS sur 24 028 | |
+| 30 | Sur un compte a deux personnes, qui doit consentir : le titulaire, tous, ou un seul ? | Resultats de l'experience Berka | |
