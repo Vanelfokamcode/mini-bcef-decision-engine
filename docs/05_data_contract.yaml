@@ -1,5 +1,5 @@
 contract: decision_contact_client
-version: 0.1
+version: 0.2
 statut: hypotheses a valider avec le metier
 date_de_decision_fictive: 2026-12-01
 
@@ -29,8 +29,8 @@ champs:
     origine: real
     type: texte (cellular, telephone, unknown)
     mode: batch J-1
-    si_vide: aucun canal utilisable, pas d'envoi
-    note: unknown vaut 28,8 pourcent des lignes
+    si_vide: sans effet (champ informatif)
+    note: type de telephone du dernier appel, ne determine pas le canal de decision (v0.2)
 
   - nom: campaign
     origine: real
@@ -94,3 +94,4 @@ champs:
     mode: batch J-1
     si_vide: jamais contacte
     note: calculee a partir de pdays et de la date de decision fictive
+

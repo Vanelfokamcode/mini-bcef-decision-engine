@@ -27,3 +27,5 @@
 | 23 | Les clients entreprises suivent-ils les mêmes règles que les particuliers ? | Périmètre | |
 | 24 | Un conseiller peut-il contourner une règle pour un client ? Avec quelle trace ? | Exceptions | |
 | 25 | Comment mesure-t-on le succès : taux de conversion, ou absence d'incident conformité ? | Indicateurs de réussite | |
+| 27 | La limite du plafond est-elle a 2 ou a 3 contacts ? (un client a campaign = 2 a deja recu 2 contacts) | Erreur de comptage d'une unite | |
+| 28 | Quand un client cumule plusieurs motifs, lequel affiche-t-on dans le reporting, et lesquels garde-t-on en trace ? | Audit et lisibilite | |
