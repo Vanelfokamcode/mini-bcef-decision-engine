@@ -59,5 +59,6 @@ python sql\appliquer.py
 ```
 
 ## Diagramme BPMN
-Le flux cible (To-Be) est modélisé en BPMN : [docs/10_to_be.bpmn](docs/10_to_be.bpmn), à ouvrir dans bpmn.io.
-Trois couloirs : Client, Moteur de décision, Conseiller en agence. C'est une hypothèse de processus, pas celui d'une banque réelle.
+![Flux cible (To-Be) en BPMN](docs/10_to_be.svg.svg)
+
+*Hypothèse de processus, pas celui d'une banque réelle. Trois couloirs : Client, Moteur de décision, Conseiller en agence.*
